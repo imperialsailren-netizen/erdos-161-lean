@@ -1,5 +1,7 @@
 # Erdős Problem #161 in Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24771800.svg)](https://doi.org/10.5281/zenodo.24771800)
+
 Machine-checked Lean 4 formalization (`v4.27.0`, Mathlib `v4.27.0`) of unconditional threshold results and the conditional Hypergraph Nikiforov reduction for **[Erdős Problem #161](https://www.erdosproblems.com/161)**.
 
 ## Summary of Formalized Theorems
