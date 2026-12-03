@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using these metadata."
+title: "Erdos Problem #161 in Lean 4: Unconditional Threshold Windows and the Hypergraph Nikiforov Reduction"
+type: software
+version: 0.1.0
+date-released: 2026-12-02
+license: Apache-2.0
+repository-code: "https://github.com/imperialsailren-netizen/erdos-161-lean"
+authors:
+  - given-names: "Ronan Youyi"
+    family-names: "Ren"
+    affiliation: "University of British Columbia"
+    email: "ronan001@student.ubc.ca"
+    orcid: "https://orcid.org/0009-0009-3586-3950"
+keywords:
+  - "Lean 4"
+  - "formalized mathematics"
+  - "Erdos problem 161"
+  - "hypergraph Ramsey theory"
+  - "Nikiforov theorem"

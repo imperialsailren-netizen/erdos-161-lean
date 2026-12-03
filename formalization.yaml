@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Problem #161: Threshold Windows and Hypergraph Nikiforov Reduction"
+  description: >-
+    Lean 4 formalization establishing unconditional exact-order results for
+    Erdos Problem #161 (t = 3, general upper bound, CFS08 lower bound, t = 4
+    window (343/838, 1/2), and universal t >= 4 window near 1/2), together
+    with unconditional Nikiforov (2008) for graphs, unconditional Erdos (1964)
+    for diagonal hypergraphs, and a complete conditional resolution reducing
+    Erdos Problem #161 to the Hypergraph Nikiforov Conjecture.
+  authors:
+    - "Ronan Youyi Ren (University of British Columbia, https://orcid.org/0009-0009-3586-3950)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ronan Youyi Ren (University of British Columbia, https://orcid.org/0009-0009-3586-3950)"
+
+classification:
+  arxiv: ["math.CO", "cs.LO"]
+  msc2020: ["05D10", "05C65", "68V20"]
+
+sources:
+  - title: "Problems and results on graphs and hypergraphs: similarities and differences (Erdos Problem #161)"
+    authors:
+      - "Paul Erdos"
+    id: "https://www.erdosproblems.com/161"
+    type: "article"
+    relationship: "background"
+  - title: "On extremal problems of graphs and generalized graphs"
+    authors:
+      - "Paul Erdos"
+    type: "article"
+    relationship: "formalizes"
+  - title: "Graphs with many r-cliques have large complete r-partite subgraphs"
+    authors:
+      - "Vladimir Nikiforov"
+    id: "arXiv:math/0703554"
+    type: "article"
+    relationship: "formalizes"
+  - title: "Large almost monochromatic subsets in hypergraphs"
+    authors:
+      - "David Conlon"
+      - "Jacob Fox"
+      - "Benny Sudakov"
+    type: "article"
+    relationship: "adapts"
+  - title: "Generalized Turan density and hypergraph Ramsey discrepancy"
+    authors:
+      - "Antonio Girao"
+      - "Zach Hunter"
+      - "Yuval Wigderson"
+    id: "arXiv:2408.12913"
+    type: "article"
+    relationship: "background"
+  - title: "On the hypergraph Nikiforov conjecture and Erdos Problem #161"
+    authors:
+      - "Jacob Fox"
+      - "Yuval Wigderson"
+      - "Yufei Zhou"
+    id: "arXiv:2605.23301"
+    type: "article"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/161.lean"
+    relationship: "builds-on"
+    note: "Erdos161.Spec.balancedColoringThreshold mirrors FormalConjecturesForMathlib.Hypergraph.balancedColoringThreshold."
+
+status:
+  scope: >-
+    Fully formalizes six theorems: universal upper bound (t >= 2), full
+    t = 3 threshold equivalence on (0, 1/2), CFS08 polylogarithmic lower
+    bound, quantitative t = 4 window (343/838, 1/2), universal t >= 4
+    window (1/2 - Delta_CFS(t), 1/2), unconditional Nikiforov (2008) for
+    graphs (t = 2, d >= 2), unconditional Erdos (1964) diagonal case (t = d >= 2),
+    and the full conditional reduction HypergraphNikiforovConjecture -> TargetStmt.
+    Unconditional resolution of the intermediate regime for t >= 4 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-medium", "gemini-4-neon-high", "claude-sonnet-5-5-medium"]
+      framework: "Lean 4 + Mathlib + lean4checker"
+      tool_setup: "Human mathematical decomposition and Lean 4 proof verification guided by AI tactic synthesis"
+      notes: "All final proof artifacts verified with zero sorry and checked via lean4checker."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ronan Youyi Ren"
+  notes: "Audited against FormalConjectures/ErdosProblems/161.lean and verified with lean4checker."
+
+alignment:
+  namespace: "Erdos161"
+  statements:
+    - source: "Upper bound on balancedColoringThreshold"
+      lean: "Erdos161.upper_bound"
+      module: "Erdos161"
+      status: "proved"
+      note: "Unconditional upper bound C * (log n)^(1/(t-1)) for all t >= 2 and alpha in (0, 1/2)."
+    - source: "Erdos Problem #161 (t = 3 case)"
+      lean: "Erdos161.t3_unconditional"
+      module: "Erdos161"
+      status: "proved"
+      note: "Unconditional Theta-equivalence for all alpha, beta in (0, 1/2) at uniformity t = 3."
+    - source: "Conlon-Fox-Sudakov (2008) polylogarithmic lower bound"
+      lean: "Erdos161.cfs08_lower_bound"
+      module: "Erdos161"
+      status: "proved"
+      note: "Unconditional c * (log n)^delta lower bound for all t >= 2 and alpha in (0, 1/2)."
+    - source: "Quantitative t = 4 window theorem"
+      lean: "Erdos161.t4_window"
+      module: "Erdos161"
+      status: "proved"
+      note: "Unconditional Theta-equivalence for t = 4 on (343/838, 1/2)."
+    - source: "Universal t >= 4 window theorem"
+      lean: "Erdos161.all_t_window"
+      module: "Erdos161"
+      status: "proved"
+      note: "Unconditional exact-exponent growth and equivalence for all t >= 4 on (1/2 - erdos161UniversalGap t, 1/2)."
+    - source: "Nikiforov (2008), Erdos (1964) diagonal, and Hunter reduction"
+      lean: "Erdos161.nikiforov_reduction"
+      module: "Erdos161"
+      status: "proved"
+      note: "Proves HypergraphNikiforovAt 2 d, HypergraphNikiforovAt t t, and HypergraphNikiforovConjecture -> TargetStmt."
+
+acknowledgements: "Lean FRO, Mathlib contributors, lean4checker, and google-deepmind/formal-conjectures."
