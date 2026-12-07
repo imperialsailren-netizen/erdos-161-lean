@@ -1,5 +1,9 @@
-import Erdos161.Spec
-import Mathlib
+module
+
+public import Erdos161.Spec
+public import Mathlib
+
+@[expose] public section
 
 namespace Erdos161.T3
 open Filter Asymptotics Erdos161.Spec
@@ -268,7 +272,8 @@ lemma threshold_upper_probabilistic (α : ℝ) (hα0 : 0 < α) (hα1 : α < 1 / 
   have hchoose3 : ∀ k : ℕ, 4 ≤ k → (k : ℝ) ^ 3 ≤ 24 * (k.choose 3 : ℝ) := by
     intro k hk
     have hdesc : k.descFactorial 3 = 6 * k.choose 3 := by
-      simpa using Nat.descFactorial_eq_factorial_mul_choose k 3
+      have h3 : Nat.factorial 3 = 6 := by decide
+      rw [Nat.descFactorial_eq_factorial_mul_choose, h3]
     have hdesc2 : k.descFactorial 3 = k * (k - 1) * (k - 2) := by
       simp [Nat.descFactorial_succ, Nat.descFactorial_zero]
       ring
@@ -607,7 +612,7 @@ lemma cfs_lemma2_kst_dense {α : Type*} [DecidableEq α]
   have hg_nonneg : ∀ k x, 0 ≤ g k x := fun k x ↦
     Finset.prod_nonneg (fun _ _ ↦ le_max_left _ _)
   have hg_mono : ∀ k, Monotone (g k) := fun k x y hxy ↦
-    Finset.prod_le_prod (fun _ _ ↦ le_max_left _ _)
+    Finset.prod_le_prod₀ (fun _ _ ↦ le_max_left _ _)
       (fun _ _ ↦ max_le_max_left 0 (sub_le_sub_right hxy _))
   have hg_convex : ∀ k, ConvexOn ℝ Set.univ (g k) := by
     intro k
@@ -710,7 +715,7 @@ lemma cfs_lemma2_kst_dense {α : Type*} [DecidableEq α]
     calc (ε * (m : ℝ)) ^ t
         = ∏ _i ∈ Finset.range t, (ε * (m : ℝ)) := by simp [Finset.prod_const]
       _ ≤ ∏ i ∈ Finset.range t, max (0 : ℝ) (d_avg - (i : ℝ)) := by
-          refine Finset.prod_le_prod (fun _ _ ↦ by positivity) (fun i hi ↦ ?_)
+          refine Finset.prod_le_prod₀ (fun _ _ ↦ by positivity) (fun i hi ↦ ?_)
           have hi_lt : (i : ℝ) < (t : ℝ) := by exact_mod_cast Finset.mem_range.mp hi
           exact le_trans (by linarith) (le_max_right (0 : ℝ) (d_avg - (i : ℝ)))
   have hdesc_le : m.descFactorial t ≤ m ^ t := by
@@ -1547,7 +1552,8 @@ lemma cfs_t3_lower_bound (α : ℝ) (hα0 : 0 < α) (hα1 : α < 1 / 2) :
       (6 : ℝ) * (k.choose 3 : ℝ) = (k : ℝ) * ((k : ℝ) - 1) * ((k : ℝ) - 2) := by
     intro k hk
     have h1 : k.descFactorial 3 = 6 * k.choose 3 := by
-      simpa using Nat.descFactorial_eq_factorial_mul_choose k 3
+      have h3 : Nat.factorial 3 = 6 := by decide
+      rw [Nat.descFactorial_eq_factorial_mul_choose, h3]
     have h2 : k.descFactorial 3 = k * (k - 1) * (k - 2) := by
       simp [Nat.descFactorial_succ, Nat.descFactorial_zero]
       ring

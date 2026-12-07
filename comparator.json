@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos161.upper_bound",
+    "Erdos161.t3_unconditional",
+    "Erdos161.cfs08_lower_bound",
+    "Erdos161.t4_window",
+    "Erdos161.all_t_window",
+    "Erdos161.nikiforov_graphs",
+    "Erdos161.erdos_1964_diagonal",
+    "Erdos161.of_hypergraph_nikiforov"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

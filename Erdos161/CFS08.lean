@@ -1,16 +1,21 @@
-import Erdos161.Spec
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Analysis.Convex.SpecificFunctions.Pow
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Tactic
+module
+
+public import Erdos161.Spec
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.Convex.Mul
+public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace Erdos161.CFS08
 open Filter
@@ -480,7 +485,6 @@ lemma erdos_1964_step (d m N : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m)
       simp only [link, Finset.mem_filter, Finset.mem_univ, true_and] at hu
       exact Finset.mem_filter.mpr ⟨hu.2, Finset.subset_insert u e⟩
     · intro u₁ hu₁ u₂ hu₂ hEq
-      dsimp only at hEq
       simp only [link, Finset.mem_filter, Finset.mem_univ, true_and] at hu₁ hu₂
       have hmem : u₁ ∈ insert u₂ e := hEq ▸ Finset.mem_insert_self u₁ e
       exact (Finset.mem_insert.mp hmem).resolve_right hu₁.1

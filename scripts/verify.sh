@@ -4,12 +4,14 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 
-echo "=== 1. Static hygiene and anti-cheat scan ==="
+echo "=== 1. Module headers, line caps, and anti-cheat scan ==="
 python3 - <<'PY'
 import pathlib, re, sys
 
 root = pathlib.Path(".")
-files = [root / "Erdos161.lean"] + sorted((root / "Erdos161").glob("*.lean"))
+all_lean = [root / "Challenge.lean", root / "Solution.lean", root / "Erdos161.lean"] + sorted((root / "Erdos161").glob("*.lean"))
+proof_lean = [root / "Solution.lean", root / "Erdos161.lean"] + sorted((root / "Erdos161").glob("*.lean"))
+
 banned_lean = [
     (r"\bsorry\b", "sorry"),
     (r"\badmit\b", "admit"),
@@ -46,41 +48,69 @@ def strip_lean(src: str) -> str:
         out.append(src[i]); i += 1
     return "".join(out)
 
-for f in files:
+for f in all_lean:
     raw = f.read_text(encoding="utf-8")
+    lines = raw.count("\n") + int(bool(raw) and not raw.endswith("\n"))
+    if not raw.startswith("module\n") and not raw.startswith("module\r\n"):
+        print(f"FAIL: missing module header on line 1 of {f}", file=sys.stderr)
+        sys.exit(1)
+    if lines > 10_000:
+        print(f"FAIL: {f} exceeds 10,000 lines ({lines})", file=sys.stderr)
+        sys.exit(1)
     for tok in internal_raw:
         if tok in raw:
             print(f"FAIL: internal token {tok!r} found in {f}", file=sys.stderr)
             sys.exit(1)
-    cleaned = strip_lean(raw)
+
+chal_text = (root / "Challenge.lean").read_text(encoding="utf-8")
+chal_lines = chal_text.count("\n") + int(bool(chal_text) and not chal_text.endswith("\n"))
+chal_bytes = len(chal_text.encode("utf-8"))
+if chal_lines > 1000 or chal_bytes > 100 * 1024:
+    print(f"FAIL: Challenge.lean exceeds limits ({chal_lines} lines, {chal_bytes} bytes)", file=sys.stderr)
+    sys.exit(1)
+for line in chal_text.splitlines():
+    if re.match(r"^(?:public\s+)?import\s+", line):
+        mod = re.sub(r"^(?:public\s+)?import\s+", "", line).strip()
+        if not mod.startswith("Mathlib."):
+            print(f"FAIL: Challenge.lean has non-Mathlib submodule import {mod!r}", file=sys.stderr)
+            sys.exit(1)
+
+for f in proof_lean:
+    cleaned = strip_lean(f.read_text(encoding="utf-8"))
     for pat, label in banned_lean:
         if re.search(pat, cleaned):
             print(f"FAIL: banned Lean token {label!r} found in {f}", file=sys.stderr)
             sys.exit(1)
 
-print(f"STATIC_SCAN_OK: {len(files)} Lean files clean")
+print(f"STATIC_SCAN_OK: {len(all_lean)} module files clean ({len(proof_lean)} proof files zero-sorry)")
 PY
 
-echo "=== 2. Build library Erdos161 ==="
-lake build Erdos161
+echo "=== 2. Build libraries Erdos161, Challenge, Solution ==="
+lake build Erdos161 Challenge Solution
 
-echo "=== 3. Type & axiom audit on top-level theorems ==="
+echo "=== 3. Type & axiom audit on all 8 Solution theorems ==="
 CHECK_OUT="$(lake env lean --stdin <<'LEOF'
-import Erdos161
+import Erdos161.Spec
+import Solution
 
 example : Erdos161.Spec.TargetStmtUpperBound := @Erdos161.upper_bound
 example : Erdos161.Spec.TargetStmtT3 := @Erdos161.t3_unconditional
 example : Erdos161.Spec.TargetStmtCFS08LowerBound := @Erdos161.cfs08_lower_bound
 example : Erdos161.Spec.TargetStmtT4Window := @Erdos161.t4_window
 example : Erdos161.Spec.TargetStmtAllTWindow := @Erdos161.all_t_window
-example : Erdos161.Spec.TargetStmtNikiforovReduction := @Erdos161.nikiforov_reduction
+example : (∀ d : ℕ, 2 ≤ d → Erdos161.Spec.HypergraphNikiforovAt 2 d) := @Erdos161.nikiforov_graphs
+example : (∀ t : ℕ, 2 ≤ t → Erdos161.Spec.HypergraphNikiforovAt t t) := @Erdos161.erdos_1964_diagonal
+example : (Erdos161.Spec.HypergraphNikiforovConjecture → Erdos161.Spec.TargetStmt) :=
+  @Erdos161.of_hypergraph_nikiforov
 
 #print axioms Erdos161.upper_bound
 #print axioms Erdos161.t3_unconditional
 #print axioms Erdos161.cfs08_lower_bound
 #print axioms Erdos161.t4_window
 #print axioms Erdos161.all_t_window
-#print axioms Erdos161.nikiforov_reduction
+#print axioms Erdos161.nikiforov_graphs
+#print axioms Erdos161.erdos_1964_diagonal
+#print axioms Erdos161.of_hypergraph_nikiforov
 LEOF
 )"
 echo "$CHECK_OUT"
@@ -96,7 +126,9 @@ theorems = [
     "Erdos161.cfs08_lower_bound",
     "Erdos161.t4_window",
     "Erdos161.all_t_window",
-    "Erdos161.nikiforov_reduction",
+    "Erdos161.nikiforov_graphs",
+    "Erdos161.erdos_1964_diagonal",
+    "Erdos161.of_hypergraph_nikiforov",
 ]
 if re.search(r"uses 'sorry'|sorryAx", out, re.I):
     print("FAIL: sorry/sorryAx detected in verification output", file=sys.stderr)
@@ -118,9 +150,11 @@ for thm in theorems:
         print(f"AXIOMS_OK ({thm}): []")
 PY
 
-echo "=== 4. Independent kernel replay (lean4checker) ==="
-for mod in Erdos161.Spec Erdos161.UpperBound Erdos161.CFS08 Erdos161.T3 Erdos161.T4Window Erdos161.AllTWindow Erdos161.NikiforovReduction; do
-  echo "  -> lean4checker $mod"
-  lake exe lean4checker "$mod"
-done
+echo "=== 4. Check Erdos161 root bundle export ==="
+lake env lean --stdin <<'LEOF'
+import Erdos161
+example : Erdos161.Spec.TargetStmtNikiforovReduction := @Erdos161.nikiforov_reduction
+#print axioms Erdos161.nikiforov_reduction
+LEOF
+
 echo "ALL_VERIFIED_OK"

@@ -2,41 +2,63 @@
 version: "v0.4"
 
 project:
-  name: "Erdos Problem #161: Threshold Windows and Hypergraph Nikiforov Reduction"
+  name: "Erdős Problem #161: Threshold Windows and Hypergraph Nikiforov Reduction"
   description: >-
-    Lean 4 formalization establishing unconditional exact-order results for
-    Erdos Problem #161 (t = 3, general upper bound, CFS08 lower bound, t = 4
-    window (343/838, 1/2), and universal t >= 4 window near 1/2), together
-    with unconditional Nikiforov (2008) for graphs, unconditional Erdos (1964)
-    for diagonal hypergraphs, and a complete conditional resolution reducing
-    Erdos Problem #161 to the Hypergraph Nikiforov Conjecture.
+    Lean 4 formalization establishing seven unconditional results and a full
+    conditional resolution for Erdős Problem #161: universal upper bound for
+    t >= 2, full t = 3 threshold equivalence on (0, 1/2), Conlon-Fox-Sudakov
+    polylogarithmic lower bound, t = 4 window (343/838, 1/2), universal t >= 4
+    window (1/2 - Delta_CFS(t), 1/2), Nikiforov (2008) for graphs, Erdős (1964)
+    diagonal theorem, and the conditional reduction HypergraphNikiforovConjecture
+    -> TargetStmt. Dhruv Mubayi (arXiv:2611.33108v1, November 2026) subsequently
+    gave an informal proof of HypergraphNikiforovConjecture (Theorem 1) and the
+    full positive-density equivalence for t >= 2 (Corollary 3), while the jump
+    at alpha = 0 for triples (t = 3) remains open and Mubayi's Theorem 1 is not
+    formalized in this repository.
   authors:
-    - "Ronan Youyi Ren (University of British Columbia, https://orcid.org/0009-0009-3586-3950)"
+    - name: "Ronan Youyi Ren"
+      orcid: "0009-0009-3586-3950"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Ronan Youyi Ren (University of British Columbia, https://orcid.org/0009-0009-3586-3950)"
+    - name: "Ronan Youyi Ren"
+      orcid: "0009-0009-3586-3950"
 
 classification:
   arxiv: ["math.CO", "cs.LO"]
   msc2020: ["05D10", "05C65", "68V20"]
 
 sources:
-  - title: "Problems and results on graphs and hypergraphs: similarities and differences (Erdos Problem #161)"
+  - title: "Problems and results on graphs and hypergraphs: similarities and differences"
     authors:
-      - "Paul Erdos"
-    id: "https://www.erdosproblems.com/161"
+      - "Paul Erdős"
     type: "article"
+    location: "Mathematics of Ramsey Theory, Algorithms Combin. 5 (1990), 12-28"
+    relationship: "background"
+  - title: "Erdős Problem #161"
+    id: "https://www.erdosproblems.com/161"
+    type: "web post"
     relationship: "background"
   - title: "On extremal problems of graphs and generalized graphs"
     authors:
-      - "Paul Erdos"
+      - "Paul Erdős"
     type: "article"
+    location: "Israel J. Math. 2 (1964), 183-190"
     relationship: "formalizes"
   - title: "Graphs with many r-cliques have large complete r-partite subgraphs"
     authors:
       - "Vladimir Nikiforov"
     id: "arXiv:math/0703554"
     type: "article"
+    location: "Bull. Lond. Math. Soc. 40 (2008), 23-25"
+    relationship: "formalizes"
+  - title: "Hypergraph Ramsey numbers"
+    authors:
+      - "David Conlon"
+      - "Jacob Fox"
+      - "Benny Sudakov"
+    id: "arXiv:0808.3760"
+    type: "article"
+    location: "J. Amer. Math. Soc. 23 (2010), 247-266"
     relationship: "formalizes"
   - title: "Large almost monochromatic subsets in hypergraphs"
     authors:
@@ -44,23 +66,42 @@ sources:
       - "Jacob Fox"
       - "Benny Sudakov"
     type: "article"
+    location: "Israel J. Math. 181 (2011), 423-432"
     relationship: "adapts"
-  - title: "Generalized Turan density and hypergraph Ramsey discrepancy"
+  - title: "Complete partite subgraphs in dense hypergraphs"
     authors:
-      - "Antonio Girao"
+      - "Vojtěch Rödl"
+      - "Mathias Schacht"
+    type: "article"
+    location: "Random Structures Algorithms 41 (2012), 557-573"
+    relationship: "background"
+  - title: "Blowups of triangle-free graphs"
+    authors:
+      - "António Girão"
       - "Zach Hunter"
       - "Yuval Wigderson"
     id: "arXiv:2408.12913"
     type: "article"
     relationship: "background"
-  - title: "On the hypergraph Nikiforov conjecture and Erdos Problem #161"
+  - title: "Finding blowups one vertex at a time"
     authors:
       - "Jacob Fox"
       - "Yuval Wigderson"
-      - "Yufei Zhou"
+      - "Yunkun Zhou"
     id: "arXiv:2605.23301"
     type: "article"
     relationship: "background"
+  - title: "Large blow-ups of uniform hypergraphs"
+    authors:
+      - "Dhruv Mubayi"
+    id: "arXiv:2611.33108v1"
+    type: "article"
+    location: "https://arxiv.org/abs/2611.33108v1"
+    relationship: "background"
+    note: >-
+      Proves HypergraphNikiforovAt t d (Theorem 1) and the full positive-density
+      equivalence for t >= 2 (Corollary 3), while the jump at alpha = 0 for
+      t = 3 remains open. Theorem 1 is not formalized in this repository.
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/161.lean"
@@ -69,13 +110,18 @@ related_formalizations:
 
 status:
   scope: >-
-    Fully formalizes six theorems: universal upper bound (t >= 2), full
-    t = 3 threshold equivalence on (0, 1/2), CFS08 polylogarithmic lower
-    bound, quantitative t = 4 window (343/838, 1/2), universal t >= 4
-    window (1/2 - Delta_CFS(t), 1/2), unconditional Nikiforov (2008) for
-    graphs (t = 2, d >= 2), unconditional Erdos (1964) diagonal case (t = d >= 2),
+    Fully formalizes eight theorems exported by Solution.lean and listed in
+    comparator.json: universal upper bound (t >= 2), full t = 3 threshold
+    equivalence on (0, 1/2), Conlon-Fox-Sudakov polylogarithmic lower bound,
+    quantitative t = 4 window (343/838, 1/2), universal t >= 4 window
+    (1/2 - erdos161UniversalGap t, 1/2), unconditional Nikiforov (2008) for
+    graphs (t = 2, d >= 2), unconditional Erdős (1964) diagonal case (t = d >= 2),
     and the full conditional reduction HypergraphNikiforovConjecture -> TargetStmt.
-    Unconditional resolution of the intermediate regime for t >= 4 remains open.
+    For fixed 0 < alpha < 1/2, the non-strict threshold balancedColoringThreshold
+    satisfies F_strict(n, alpha/2) <= balancedColoringThreshold n t alpha <=
+    F_strict(n, alpha) relative to Mubayi's strict threshold F_strict. Mubayi's
+    Theorem 1 (arXiv:2611.33108v1) is not formalized here, and the jump at
+    alpha = 0 for t = 3 remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -84,9 +130,9 @@ automation:
   methods:
     - method: "agent"
       models: ["gemini-4-neon-medium", "gemini-4-neon-high", "claude-sonnet-5-5-medium"]
-      framework: "Lean 4 + Mathlib + lean4checker"
+      framework: "Lean 4 + Mathlib"
       tool_setup: "Human mathematical decomposition and Lean 4 proof verification guided by AI tactic synthesis"
-      notes: "All final proof artifacts verified with zero sorry and checked via lean4checker."
+      notes: "All proof modules use Lean's module system and verify with zero sorry and standard axioms only."
 
 fidelity:
   divergences: "none known"
@@ -95,40 +141,50 @@ review:
   status: "self-assessed"
   reviewers:
     - "Ronan Youyi Ren"
-  notes: "Audited against FormalConjectures/ErdosProblems/161.lean and verified with lean4checker."
+  notes: "Audited against FormalConjectures/ErdosProblems/161.lean and verified against Challenge.lean."
 
 alignment:
   namespace: "Erdos161"
   statements:
     - source: "Upper bound on balancedColoringThreshold"
       lean: "Erdos161.upper_bound"
-      module: "Erdos161"
+      module: "Solution"
       status: "proved"
       note: "Unconditional upper bound C * (log n)^(1/(t-1)) for all t >= 2 and alpha in (0, 1/2)."
-    - source: "Erdos Problem #161 (t = 3 case)"
+    - source: "Erdős Problem #161 (t = 3 case)"
       lean: "Erdos161.t3_unconditional"
-      module: "Erdos161"
+      module: "Solution"
       status: "proved"
       note: "Unconditional Theta-equivalence for all alpha, beta in (0, 1/2) at uniformity t = 3."
-    - source: "Conlon-Fox-Sudakov (2008) polylogarithmic lower bound"
+    - source: "Conlon-Fox-Sudakov (2010) polylogarithmic lower bound"
       lean: "Erdos161.cfs08_lower_bound"
-      module: "Erdos161"
+      module: "Solution"
       status: "proved"
       note: "Unconditional c * (log n)^delta lower bound for all t >= 2 and alpha in (0, 1/2)."
     - source: "Quantitative t = 4 window theorem"
       lean: "Erdos161.t4_window"
-      module: "Erdos161"
+      module: "Solution"
       status: "proved"
       note: "Unconditional Theta-equivalence for t = 4 on (343/838, 1/2)."
     - source: "Universal t >= 4 window theorem"
       lean: "Erdos161.all_t_window"
-      module: "Erdos161"
+      module: "Solution"
       status: "proved"
       note: "Unconditional exact-exponent growth and equivalence for all t >= 4 on (1/2 - erdos161UniversalGap t, 1/2)."
-    - source: "Nikiforov (2008), Erdos (1964) diagonal, and Hunter reduction"
-      lean: "Erdos161.nikiforov_reduction"
-      module: "Erdos161"
+    - source: "Nikiforov (2008) for 2-graphs"
+      lean: "Erdos161.nikiforov_graphs"
+      module: "Solution"
       status: "proved"
-      note: "Proves HypergraphNikiforovAt 2 d, HypergraphNikiforovAt t t, and HypergraphNikiforovConjecture -> TargetStmt."
+      note: "Unconditional HypergraphNikiforovAt 2 d for all d >= 2."
+    - source: "Erdős (1964) diagonal multipartite theorem"
+      lean: "Erdos161.erdos_1964_diagonal"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional HypergraphNikiforovAt t t for all t >= 2."
+    - source: "Hypergraph Nikiforov reduction for Erdős #161"
+      lean: "Erdos161.of_hypergraph_nikiforov"
+      module: "Solution"
+      status: "proved"
+      note: "Conditional resolution HypergraphNikiforovConjecture -> TargetStmt for all t >= 3 and alpha, beta in (0, 1/2)."
 
-acknowledgements: "Lean FRO, Mathlib contributors, lean4checker, and google-deepmind/formal-conjectures."
+acknowledgements: "Lean FRO, Mathlib contributors, Palomar Registry, and google-deepmind/formal-conjectures."

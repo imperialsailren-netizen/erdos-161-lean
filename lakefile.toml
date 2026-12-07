@@ -1,16 +1,19 @@
 name = "Erdos161"
-version = "0.1.0"
-defaultTargets = ["Erdos161"]
+version = "0.2.0"
+defaultTargets = ["Erdos161", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.27.0"
-
-[[require]]
-name = "lean4checker"
-git = "https://github.com/leanprover/lean4checker.git"
-rev = "v4.27.0"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Erdos161"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

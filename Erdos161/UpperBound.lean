@@ -1,5 +1,9 @@
-import Erdos161.Spec
-import Mathlib
+module
+
+public import Erdos161.Spec
+public import Mathlib
+
+@[expose] public section
 
 namespace Erdos161.UpperBound
 open Erdos161.Spec Filter
@@ -57,7 +61,7 @@ lemma chernoff_kl_gap (α : ℝ) (hα0 : 0 < α) (hα1 : α < 1 / 2) : ∃ δ : 
     linarith
   refine ⟨-Real.log ρ, neg_pos.mpr hlog_ρ, ?_⟩
   intro ι _ b A hA
-  letI : DecidableEq ι := Classical.decEq ι
+  let : DecidableEq ι := Classical.decEq ι
   set M := Fintype.card ι
   have h1 : (A.card : ℝ) * (u ^ α) ^ M ≤ ∑ f ∈ A, u ^ (Finset.univ.filter (fun x : ι => f x = b)).card := by
     rw [← nsmul_eq_mul, ← Finset.sum_const]
@@ -101,7 +105,7 @@ lemma choose_lower_bound (t k : ℕ) (ht : 2 ≤ t) (hk : 2 * t ≤ k) : (k : �
     calc k ^ t
         = ∏ _j ∈ Finset.range t, k := by simp
       _ ≤ ∏ j ∈ Finset.range t, (2 * (k - j)) := by
-          refine Finset.prod_le_prod' fun j hj => ?_
+          refine Finset.prod_le_prod fun j hj => ?_
           rw [Finset.mem_range] at hj
           omega
       _ = (∏ _j ∈ Finset.range t, 2) * ∏ j ∈ Finset.range t, (k - j) :=

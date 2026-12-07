@@ -1,7 +1,11 @@
-import Erdos161.Spec
-import Mathlib
-import Erdos161.CFS08
-import Erdos161.UpperBound
+module
+
+public import Erdos161.Spec
+public import Mathlib
+public import Erdos161.CFS08
+public import Erdos161.UpperBound
+
+@[expose] public section
 
 namespace Erdos161.NikiforovReduction
 open Filter Asymptotics

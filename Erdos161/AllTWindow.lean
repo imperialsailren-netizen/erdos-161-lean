@@ -1,8 +1,12 @@
-import Erdos161.Spec
-import Mathlib
-import Erdos161.T3
-import Erdos161.CFS08
-import Erdos161.UpperBound
+module
+
+public import Erdos161.Spec
+public import Mathlib
+public import Erdos161.T3
+public import Erdos161.CFS08
+public import Erdos161.UpperBound
+
+@[expose] public section
 
 namespace Erdos161.AllTWindow
 open Filter Asymptotics Erdos161.Spec
@@ -470,8 +474,8 @@ lemma cfs11_erdos64_extract_all_t (r d : ℕ) (hr : 1 ≤ r) (hd : 4 ≤ d) : �
       omega⟩
   have hemb_disj : ∀ (a : Fin s) (u : Fin N'), embL a ≠ embR u := by
     intro a u h
-    have hval := congrArg Fin.val h
-    dsimp [embL, embR] at hval
+    have ha : a.val < s := a.isLt
+    have hval : a.val = s + u.val := congrArg Fin.val h
     omega
   have hcfs : ∀ c' : Finset (Fin s) → Bool,
       ∃ (b : Bool) (m : ℕ) (V : Fin d → Finset (Fin s)),

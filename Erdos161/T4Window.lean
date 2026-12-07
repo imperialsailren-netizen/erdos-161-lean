@@ -1,7 +1,11 @@
-import Erdos161.Spec
-import Mathlib
-import Erdos161.T3
-import Erdos161.UpperBound
+module
+
+public import Erdos161.Spec
+public import Mathlib
+public import Erdos161.T3
+public import Erdos161.UpperBound
+
+@[expose] public section
 
 namespace Erdos161.T4Window
 open Erdos161.Spec Filter Asymptotics
@@ -523,7 +527,6 @@ lemma hypergeom_avg_identity (N : ℕ) (A B : Finset (Fin N)) (hdisj : Disjoint 
             Finset.subset_union_right⟩
           rw [Finset.card_union_of_disjoint hdisjY, hY.2, Nat.sub_add_cancel hTk]
         · intro Y₁ hY₁ Y₂ hY₂ heq
-          dsimp at heq
           have h1 : Y₁ ⊆ S \ T := (Finset.mem_powersetCard.mp hY₁).1
           have h2 : Y₂ ⊆ S \ T := (Finset.mem_powersetCard.mp hY₂).1
           have hd1 : Disjoint Y₁ T := disjoint_sdiff_self_left.mono_left h1
@@ -712,7 +715,7 @@ lemma bernstein_weight_tendsto (j : ℕ) (hj : j ∈ Finset.range 5) : Tendsto (
         atTop (nhds ((a : ℝ) ^ k)) := by
       have h1 : Tendsto (fun M : ℕ ↦ ∏ i ∈ Finset.range k, ((a : ℝ) - (i : ℝ) / (M : ℝ)))
           atTop (nhds (∏ _i ∈ Finset.range k, (a : ℝ))) := by
-        refine tendsto_finset_prod (Finset.range k) (fun i _ ↦ ?_)
+        refine tendsto_finsetProd (Finset.range k) (fun i _ ↦ ?_)
         have hzero : Tendsto (fun M : ℕ ↦ (i : ℝ) / (M : ℝ)) atTop (nhds 0) :=
           tendsto_const_div_atTop_nhds_zero_nat (i : ℝ)
         simpa using tendsto_const_nhds.sub hzero
